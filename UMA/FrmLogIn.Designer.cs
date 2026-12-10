@@ -126,9 +126,10 @@
             // pnlLogo
             // 
             pnlLogo.BackgroundImage = Properties.Resources.Logo_Uma_Log_In;
+            pnlLogo.BackgroundImageLayout = ImageLayout.None;
             pnlLogo.Location = new Point(132, 29);
             pnlLogo.Name = "pnlLogo";
-            pnlLogo.Size = new Size(120, 120);
+            pnlLogo.Size = new Size(120, 119);
             pnlLogo.TabIndex = 8;
             // 
             // FrmLogIn
@@ -136,7 +137,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 238);
-            ClientSize = new Size(384, 395);
+            ClientSize = new Size(384, 393);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(checkboxShowPassword);
@@ -146,10 +147,10 @@
             Controls.Add(cbName);
             Controls.Add(pnlLogo);
             MaximizeBox = false;
-            MaximumSize = new Size(400, 434);
-            MinimumSize = new Size(400, 434);
+            MaximumSize = new Size(400, 432);
+            MinimumSize = new Size(400, 432);
             Name = "FrmLogIn";
-            Padding = new Padding(2);
+            Padding = new Padding(2, 2, 2, 2);
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Log In";
             ResumeLayout(false);
