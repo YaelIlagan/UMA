@@ -15,6 +15,9 @@ namespace UMA
         // True while the form fills a box by itself, so the change events do not run twice
         private bool _busy;
 
+        // Set when an existing pick-up is being edited
+        private readonly int? _editId;
+
         public FrmNewPickup()
         {
             InitializeComponent();
@@ -53,6 +56,14 @@ namespace UMA
             Load += LoadLists;
         }
 
+        // Opens the form to edit an existing pick-up
+        public FrmNewPickup(int editId) : this()
+        {
+            _editId = editId;
+            Text = "Edit Pickup";
+            label2.Text = "Edit Pickup";
+        }
+
         private async void LoadLists(object? sender, EventArgs e)
         {
             btnLogIn.Enabled = false;
@@ -65,6 +76,21 @@ namespace UMA
                 FillText(cbVehicle, lists.Vehicles);
                 FillText(cbDeliveryDestination, lists.Destinations);
                 UpdateEstimate();
+
+                if (_editId is int id)
+                {
+                    var pickup = await LogisticsService.GetPickupAsync(id);
+                    var problem = pickup == null ? "That pick-up no longer exists."
+                        : pickup.Actual != null ? "This pick-up is already completed, so it can't be edited."
+                        : null;
+                    if (problem != null)
+                    {
+                        Ui.Error(problem);
+                        DialogResult = DialogResult.Cancel;
+                        return;
+                    }
+                    FillForEdit(pickup!);
+                }
                 btnLogIn.Enabled = true;
 
                 if (lists.Drivers.Count == 0)
@@ -72,6 +98,35 @@ namespace UMA
             }
             catch (Exception ex) { Ui.Error(ex.GetBaseException().Message); }
         }
+
+        // Puts the saved values into the boxes. The saved distance is kept (it is not estimated again).
+        private void FillForEdit(PickupEdit pickup)
+        {
+            _busy = true;
+            try
+            {
+                SelectById(cbFarmerSupplier, pickup.FarmerId);
+                SelectById(cbVegetablePickup, pickup.VegetableId);
+                SelectById(cbAssignedDriver, pickup.DriverId);
+                cbVehicle.SelectedItem = pickup.Vehicle;
+                cbDeliveryDestination.SelectedItem = pickup.Destination;
+                txtPickupLocation.Text = (cbFarmerSupplier.SelectedItem as FarmerOption)?.Location ?? "";
+                txtRoadDistance.Text = pickup.Km?.ToString("0.0#", CultureInfo.InvariantCulture) ?? "";
+                label14.Text = "This is the saved distance.\nYou can change the number.";
+
+                // An old pick-up may be outside the usual date range. Show its real date so nothing is changed by surprise.
+                var picker = dateTimePickerDatePickup;
+                if (pickup.Scheduled.Date < picker.MinDate) picker.MinDate = pickup.Scheduled.Date;
+                if (pickup.Scheduled.Date > picker.MaxDate) picker.MaxDate = pickup.Scheduled.Date;
+                picker.Value = pickup.Scheduled.Date;
+                dateTimePickerTimePickup.Value = pickup.Scheduled;
+            }
+            finally { _busy = false; }
+            UpdateEstimate();
+        }
+
+        private static void SelectById(ComboBox box, int? id) =>
+            box.SelectedItem = box.Items.Cast<Option>().FirstOrDefault(o => o.Id == id);
 
         private static void FillText(ComboBox box, IEnumerable<string> items)
         {
@@ -115,7 +170,7 @@ namespace UMA
 
             var warning = vehicle == "Tricycle Sidecar" && farmer != null && destination != null
                           && !Logic.SameProvince(farmer.Location, destination)
-                ? "The Tricycle Sidecar can only be used \ninside the farm's province."
+                ? "The Tricycle Sidecar can only be used inside the farm's province."
                 : "";
 
             string message;
@@ -155,7 +210,7 @@ namespace UMA
                 var error = await LogisticsService.SchedulePickupAsync(
                     Ui.SelectedId(cbFarmerSupplier), Ui.SelectedId(cbVegetablePickup), Ui.SelectedId(cbAssignedDriver),
                     cbVehicle.SelectedItem as string, cbDeliveryDestination.SelectedItem as string,
-                    txtRoadDistance.Text, when);
+                    txtRoadDistance.Text, when, _editId);
                 if (error != null) Ui.Error(error);
                 else DialogResult = DialogResult.OK;
             }
@@ -164,4 +219,3 @@ namespace UMA
         }
     }
 }
-

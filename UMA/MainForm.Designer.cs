@@ -79,11 +79,12 @@
             pnlSideBar.Location = new Point(0, 0);
             pnlSideBar.Name = "pnlSideBar";
             pnlSideBar.Padding = new Padding(5);
-            pnlSideBar.Size = new Size(280, 749);
+            pnlSideBar.Size = new Size(280, 741);
             pnlSideBar.TabIndex = 0;
             // 
             // button1
             // 
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             button1.BackColor = Color.Red;
             button1.FlatAppearance.BorderSize = 0;
             button1.FlatStyle = FlatStyle.Flat;
@@ -168,7 +169,7 @@
             label8.ForeColor = Color.FromArgb(250, 247, 238);
             label8.Location = new Point(10, 447);
             label8.Name = "label8";
-            label8.Size = new Size(118, 21);
+            label8.Size = new Size(146, 28);
             label8.TabIndex = 40;
             label8.Text = "Administration";
             // 
@@ -254,7 +255,7 @@
             label5.ForeColor = Color.FromArgb(250, 247, 238);
             label5.Location = new Point(10, 296);
             label5.Name = "label5";
-            label5.Size = new Size(91, 21);
+            label5.Size = new Size(112, 28);
             label5.TabIndex = 34;
             label5.Text = "Operations";
             // 
@@ -333,7 +334,7 @@
             label2.ForeColor = Color.FromArgb(250, 247, 238);
             label2.Location = new Point(10, 182);
             label2.Name = "label2";
-            label2.Size = new Size(79, 21);
+            label2.Size = new Size(97, 28);
             label2.TabIndex = 29;
             label2.Text = "Overview";
             // 
@@ -351,20 +352,20 @@
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(280, 0);
             pnlMain.Name = "pnlMain";
-            pnlMain.Size = new Size(1090, 749);
+            pnlMain.Size = new Size(1088, 741);
             pnlMain.TabIndex = 1;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightGray;
-            ClientSize = new Size(1370, 749);
+            ClientSize = new Size(1368, 741);
             Controls.Add(pnlMain);
             Controls.Add(pnlSideBar);
             Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            MaximumSize = new Size(1386, 788);
-            MinimumSize = new Size(1364, 766);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            MinimumSize = new Size(1100, 680);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "UMA";

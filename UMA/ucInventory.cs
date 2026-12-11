@@ -10,6 +10,26 @@ namespace UMA
         {
             InitializeComponent();
 
+            // "All Active" goes to the lower right of the inventory table.
+            // "Top 5 of ..." belongs to Stock per vegetable, so it stays in that card.
+            var tablePanel = pnlSellFirst.Panel;
+            var stockPanel = pnlStockPerVegetable.Panel;
+            label6.Parent = tablePanel;
+            label6.ForeColor = Color.White;
+            label6.Anchor = lblAllActive.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            void PlaceLabels()
+            {
+                label6.Location = new Point(dataGridViewRecentStockActivity.Right - label6.Width,
+                    label10.Top + (label10.Height - label6.Height) / 2);
+                lblAllActive.Location = new Point(stockPanel.ClientSize.Width - lblAllActive.Width - 16,
+                    stockPanel.ClientSize.Height - lblAllActive.Height - 10);
+            }
+            tablePanel.Resize += (_, _) => PlaceLabels();
+            stockPanel.Resize += (_, _) => PlaceLabels();
+            label10.LocationChanged += (_, _) => PlaceLabels();
+            dataGridViewRecentStockActivity.SizeChanged += (_, _) => PlaceLabels();
+            lblAllActive.SizeChanged += (_, _) => PlaceLabels();
+
             var grid = dataGridViewRecentStockActivity;
             grid.AutoGenerateColumns = false;
             grid.ReadOnly = true;

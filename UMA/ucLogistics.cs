@@ -8,11 +8,13 @@ using System.Text;
 using System.Windows.Forms;
 using UMA.Core;
 
+
 namespace UMA
 {
     public partial class ucLogistics : UserControl
     {
         private readonly Font _linkFont;
+        private readonly Button _btnEditPickup;
 
         public ucLogistics()
         {
@@ -32,7 +34,46 @@ namespace UMA
                 if (form.ShowDialog(FindForm()) == DialogResult.OK) await Reload();
             };
 
+            // "Edit Pickup" is made here in code, so the design file does not change. Same look as New Pickup, but outlined.
+            _btnEditPickup = new Button
+            {
+                Text = "Edit Pickup",
+                Size = btnNewPickup.Size,
+                Location = new Point(btnNewPickup.Left - btnNewPickup.Width - 10, btnNewPickup.Top),
+                Anchor = btnNewPickup.Anchor,
+                Font = btnNewPickup.Font,
+                BackColor = Color.White,
+                ForeColor = Color.FromArgb(22, 101, 52),
+                FlatStyle = FlatStyle.Flat,
+                UseVisualStyleBackColor = false,
+                Visible = Session.IsAdmin,
+            };
+            _btnEditPickup.FlatAppearance.BorderColor = Color.FromArgb(22, 101, 52);
+            _btnEditPickup.FlatAppearance.BorderSize = 1;
+            _btnEditPickup.Click += EditSelected;
+            Controls.Add(_btnEditPickup);
+            _btnEditPickup.BringToFront();
+
             Load += async (_, _) => await Reload();
+        }
+
+        // Opens the selected pick-up in the form. Only pick-ups that have not arrived yet can be edited.
+        private async void EditSelected(object? sender, EventArgs e)
+        {
+            var grid = dataGridViewDispatchSchedule;
+            if (grid.SelectedRows.Count == 0 || grid.SelectedRows[0].Tag is not RunRow run)
+            {
+                Ui.Error("Click a pick-up in the list first, then click Edit Pickup.");
+                return;
+            }
+            if (run.Actual != null)
+            {
+                Ui.Error("This pick-up is already completed, so it can't be edited.");
+                return;
+            }
+
+            using var form = new FrmNewPickup(run.Id);
+            if (form.ShowDialog(FindForm()) == DialogResult.OK) await Reload();
         }
 
         // Controls copied from other pages that have nothing to do with Logistics
@@ -230,4 +271,3 @@ namespace UMA
         }
     }
 }
-

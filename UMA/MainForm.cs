@@ -11,12 +11,18 @@ namespace UMA
         public MainForm()
         {
             InitializeComponent();
-
+            foreach (var menu in new[] { rbtnDashboard, rbtnAlerts, rbtnInventory, rbtnFarmers,
+                             rbtnLogistics, rbtnCatalog, rbtnUsers, rbtnHistory })
+            {
+                menu.Font = new Font("Segoe UI Black", 10.5F, FontStyle.Bold);
+                menu.Padding = Padding.Empty;
+                menu.TextAlign = ContentAlignment.MiddleCenter;
+            }
             button1.Click += LogOut;
             rbtnLogistics.CheckedChanged += (s, _) => { if (IsSelected(s)) ShowPage(pnlMain, new ucLogistics()); };
-            rbtnCatalog.CheckedChanged += (s, _) => ShowPending(s, "Catalog");
-            rbtnHistory.CheckedChanged += (s, _) => ShowPending(s, "History");
-            rbtnUsers.CheckedChanged += (s, _) => ShowPending(s, "Users");
+            rbtnCatalog.CheckedChanged += (s, _) => { if (IsSelected(s)) ShowPage(pnlMain, new ucCatalog()); };
+            rbtnHistory.CheckedChanged += (s, _) => { if (IsSelected(s)) ShowPage(pnlMain, new ucHistory()); };
+            rbtnUsers.CheckedChanged += (s, _) => { if (IsSelected(s)) ShowPage(pnlMain, new ucUsers()); };
 
             _purgeTimer.Tick += async (_, _) => await Db.Purge();
             _purgeTimer.Start();
@@ -34,11 +40,6 @@ namespace UMA
 
         private static bool IsSelected(object? sender) => sender is RadioButton { Checked: true };
 
-        private void ShowPending(object? sender, string name)
-        {
-            if (IsSelected(sender))
-                ShowPage(pnlMain, new Label { Text = name + " is not converted yet.", TextAlign = ContentAlignment.MiddleCenter });
-        }
 
         private void Form1_Load(object sender, EventArgs e)
         {

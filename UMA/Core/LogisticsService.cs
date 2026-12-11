@@ -30,6 +30,10 @@ public record PickupLists(List<FarmerOption> Farmers, List<Option> Vegetables, L
 
 public record TripEstimate(int Minutes, int TravelDays);
 
+// What the Edit Pickup form needs to fill in its boxes. Old pick-ups may have no vegetable, destination or distance.
+public record PickupEdit(int Id, int FarmerId, int? VegetableId, int DriverId, string Vehicle, string? Destination,
+    decimal? Km, DateTime Scheduled, DateTime? Actual);
+
 // The same rules the website's API used for pick-ups. Save methods return an error message, or null when saved.
 public static class LogisticsService
 {
@@ -178,6 +182,15 @@ public static class LogisticsService
         return "Approximately " + string.Join(" and ", parts);
     }
 
+    // One pick-up, for the Edit Pickup form. Null when it no longer exists.
+    public static async Task<PickupEdit?> GetPickupAsync(int deliveryId)
+    {
+        using var db = Db.Open();
+        var d = await db.Deliveries.AsNoTracking().FirstOrDefaultAsync(x => x.DeliveryId == deliveryId);
+        return d == null ? null : new PickupEdit(d.DeliveryId, d.FarmerId, d.VegetableId, d.StaffId, d.VehicleUsed,
+            d.DeliveryDestination, d.EstimatedDistanceKm, d.ScheduledTime, d.ActualTime);
+    }
+
     // ---------- Saving ----------
 
     static string? Amount(string text, string label, double max, out double value)
@@ -189,9 +202,10 @@ public static class LogisticsService
         return null;
     }
 
-    // Schedules a new pick-up. Only the Admin may do this.
+    // Schedules a new pick-up, or changes an existing one when editId is given. Only the Admin may do this.
+    // A pick-up that already arrived can't be edited. After an edit the status goes back to "Scheduled".
     public static async Task<string?> SchedulePickupAsync(int? farmerId, int? vegId, int? driverId,
-        string? vehicle, string? destination, string distance, DateTime when)
+        string? vehicle, string? destination, string distance, DateTime when, int? editId = null)
     {
         using var db = Db.Open();
         if (!await Session.StillValid(db)) return LoginAgain;
@@ -220,21 +234,32 @@ public static class LogisticsService
             return "Scheduled time must be within the last 7 days and the next 90 days.";
 
         // Trip time and travel days are worked out from the distance, not typed in
-        var trip = Estimate(km, vehicle);
+        var estimate = Estimate(km, vehicle);
 
-        db.Deliveries.Add(new Delivery
+        Delivery trip;
+        if (editId == null)
         {
-            FarmerId = farm.FarmerId,
-            StaffId = driverId.Value,
-            VegetableId = vegId.Value,
-            TravelDays = trip.TravelDays,
-            ScheduledTime = when,
-            VehicleUsed = vehicle,
-            DeliveryDestination = destination,
-            EstimatedDistanceKm = (decimal)km,
-            EstimatedDurationMinutes = trip.Minutes,
-            Status = "Scheduled",
-        });
+            trip = new Delivery();
+            db.Deliveries.Add(trip);
+        }
+        else
+        {
+            var existing = await db.Deliveries.FirstOrDefaultAsync(x => x.DeliveryId == editId.Value);
+            if (existing == null) return "That pick-up no longer exists.";
+            if (existing.ActualTime != null) return "This pick-up is already completed, so it can't be edited.";
+            trip = existing;
+        }
+
+        trip.FarmerId = farm.FarmerId;
+        trip.StaffId = driverId.Value;
+        trip.VegetableId = vegId.Value;
+        trip.TravelDays = estimate.TravelDays;
+        trip.ScheduledTime = when;
+        trip.VehicleUsed = vehicle;
+        trip.DeliveryDestination = destination;
+        trip.EstimatedDistanceKm = (decimal)km;
+        trip.EstimatedDurationMinutes = estimate.Minutes;
+        trip.Status = "Scheduled";
         await db.SaveChangesAsync();
         return null;
     }
