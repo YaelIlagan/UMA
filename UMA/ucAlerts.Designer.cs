@@ -81,7 +81,8 @@
             // pnlTopFarmers
             // 
             pnlTopFarmers.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlTopFarmers.Location = new Point(702, 80);
+            pnlTopFarmers.Location = new Point(802, 107);
+            pnlTopFarmers.Margin = new Padding(3, 4, 3, 4);
             // 
             // pnlTopFarmers.Panel
             // 
@@ -89,8 +90,8 @@
             pnlTopFarmers.Panel.Controls.Add(lblAllActive);
             pnlTopFarmers.Panel.Controls.Add(lbl43);
             pnlTopFarmers.Panel.Controls.Add(label14);
-            pnlTopFarmers.Panel.Padding = new Padding(5);
-            pnlTopFarmers.Size = new Size(365, 160);
+            pnlTopFarmers.Panel.Padding = new Padding(6, 7, 6, 7);
+            pnlTopFarmers.Size = new Size(417, 213);
             pnlTopFarmers.StateCommon.Back.Color1 = Color.White;
             pnlTopFarmers.StateCommon.Border.Rounding = 10F;
             pnlTopFarmers.TabIndex = 8;
@@ -101,9 +102,9 @@
             label11.BackColor = Color.Transparent;
             label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label11.ForeColor = Color.Black;
-            label11.Location = new Point(15, 49);
+            label11.Location = new Point(17, 65);
             label11.Name = "label11";
-            label11.Size = new Size(99, 17);
+            label11.Size = new Size(127, 23);
             label11.TabIndex = 17;
             label11.Text = "Total Deliveries:";
             // 
@@ -114,9 +115,9 @@
             lblAllActive.BackColor = Color.Transparent;
             lblAllActive.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAllActive.ForeColor = Color.Black;
-            lblAllActive.Location = new Point(417, 212);
+            lblAllActive.Location = new Point(478, 283);
             lblAllActive.Name = "lblAllActive";
-            lblAllActive.Size = new Size(56, 13);
+            lblAllActive.Size = new Size(73, 19);
             lblAllActive.TabIndex = 16;
             lblAllActive.Text = "All Active";
             lblAllActive.TextAlign = ContentAlignment.MiddleRight;
@@ -127,9 +128,9 @@
             lbl43.BackColor = Color.Transparent;
             lbl43.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl43.ForeColor = Color.Black;
-            lbl43.Location = new Point(244, 23);
+            lbl43.Location = new Point(279, 31);
             lbl43.Name = "lbl43";
-            lbl43.Size = new Size(105, 13);
+            lbl43.Size = new Size(130, 19);
             lbl43.TabIndex = 15;
             lbl43.Text = "TRIP VS. SHELF LIFE";
             // 
@@ -139,15 +140,16 @@
             label14.BackColor = Color.Transparent;
             label14.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             label14.ForeColor = Color.Black;
-            label14.Location = new Point(10, 11);
+            label14.Location = new Point(11, 15);
             label14.Name = "label14";
-            label14.Size = new Size(156, 28);
+            label14.Size = new Size(193, 35);
             label14.TabIndex = 4;
             label14.Text = "Risky pick-ups";
             // 
             // pnlSpoilageRisk
             // 
-            pnlSpoilageRisk.Location = new Point(20, 80);
+            pnlSpoilageRisk.Location = new Point(23, 107);
+            pnlSpoilageRisk.Margin = new Padding(3, 4, 3, 4);
             // 
             // pnlSpoilageRisk.Panel
             // 
@@ -158,8 +160,8 @@
             pnlSpoilageRisk.Panel.Controls.Add(dataGridViewRecentStockActivity);
             pnlSpoilageRisk.Panel.Controls.Add(btnUrgentAction);
             pnlSpoilageRisk.Panel.Controls.Add(label4);
-            pnlSpoilageRisk.Panel.Padding = new Padding(5);
-            pnlSpoilageRisk.Size = new Size(676, 646);
+            pnlSpoilageRisk.Panel.Padding = new Padding(6, 7, 6, 7);
+            pnlSpoilageRisk.Size = new Size(773, 861);
             pnlSpoilageRisk.StateCommon.Back.Color1 = Color.FromArgb(174, 41, 32);
             pnlSpoilageRisk.StateCommon.Border.Rounding = 10F;
             pnlSpoilageRisk.TabIndex = 6;
@@ -174,9 +176,10 @@
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.FromArgb(192, 0, 0);
-            button1.Location = new Point(523, 14);
+            button1.Location = new Point(598, 19);
+            button1.Margin = new Padding(3, 4, 3, 4);
             button1.Name = "button1";
-            button1.Size = new Size(137, 35);
+            button1.Size = new Size(159, 47);
             button1.TabIndex = 42;
             button1.Text = "Mark Handled";
             button1.UseVisualStyleBackColor = false;
@@ -188,9 +191,9 @@
             lblTotalRiskKg.BackColor = Color.Transparent;
             lblTotalRiskKg.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             lblTotalRiskKg.ForeColor = Color.White;
-            lblTotalRiskKg.Location = new Point(545, 609);
+            lblTotalRiskKg.Location = new Point(625, 812);
             lblTotalRiskKg.Name = "lblTotalRiskKg";
-            lblTotalRiskKg.Size = new Size(115, 15);
+            lblTotalRiskKg.Size = new Size(146, 20);
             lblTotalRiskKg.TabIndex = 41;
             lblTotalRiskKg.Text = "Total At Risk: 580 kg";
             // 
@@ -200,9 +203,9 @@
             label10.BackColor = Color.Transparent;
             label10.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             label10.ForeColor = Color.White;
-            label10.Location = new Point(8, 609);
+            label10.Location = new Point(9, 812);
             label10.Name = "label10";
-            label10.Size = new Size(273, 15);
+            label10.Size = new Size(355, 20);
             label10.TabIndex = 40;
             label10.Text = "✓ Alerts are generated from batch age vs. shelf life";
             // 
@@ -211,9 +214,9 @@
             label9.BackColor = Color.WhiteSmoke;
             label9.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.White;
-            label9.Location = new Point(8, 596);
+            label9.Location = new Point(9, 795);
             label9.Name = "label9";
-            label9.Size = new Size(652, 1);
+            label9.Size = new Size(745, 1);
             label9.TabIndex = 39;
             // 
             // dataGridViewRecentStockActivity
@@ -232,7 +235,7 @@
             dataGridViewRecentStockActivity.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewRecentStockActivity.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewRecentStockActivity.Columns.AddRange(new DataGridViewColumn[] { Item, Type, Weight, Date });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = Color.White;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
@@ -242,7 +245,8 @@
             dataGridViewRecentStockActivity.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridViewRecentStockActivity.EnableHeadersVisualStyles = false;
             dataGridViewRecentStockActivity.GridColor = Color.Silver;
-            dataGridViewRecentStockActivity.Location = new Point(8, 63);
+            dataGridViewRecentStockActivity.Location = new Point(9, 84);
+            dataGridViewRecentStockActivity.Margin = new Padding(3, 4, 3, 4);
             dataGridViewRecentStockActivity.Name = "dataGridViewRecentStockActivity";
             dataGridViewRecentStockActivity.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -253,24 +257,28 @@
             dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewRecentStockActivity.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewRecentStockActivity.RowHeadersVisible = false;
-            dataGridViewRecentStockActivity.Size = new Size(652, 519);
+            dataGridViewRecentStockActivity.RowHeadersWidth = 51;
+            dataGridViewRecentStockActivity.Size = new Size(747, 692);
             dataGridViewRecentStockActivity.TabIndex = 37;
             // 
             // Item
             // 
             Item.HeaderText = "Item";
+            Item.MinimumWidth = 6;
             Item.Name = "Item";
             Item.Width = 163;
             // 
             // Type
             // 
             Type.HeaderText = "Type";
+            Type.MinimumWidth = 6;
             Type.Name = "Type";
             Type.Width = 163;
             // 
             // Weight
             // 
             Weight.HeaderText = "Weight";
+            Weight.MinimumWidth = 6;
             Weight.Name = "Weight";
             Weight.Width = 163;
             // 
@@ -278,6 +286,7 @@
             // 
             Date.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             Date.HeaderText = "Date";
+            Date.MinimumWidth = 6;
             Date.Name = "Date";
             // 
             // btnUrgentAction
@@ -288,9 +297,10 @@
             btnUrgentAction.FlatStyle = FlatStyle.Flat;
             btnUrgentAction.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnUrgentAction.ForeColor = Color.White;
-            btnUrgentAction.Location = new Point(13, 675);
+            btnUrgentAction.Location = new Point(15, 902);
+            btnUrgentAction.Margin = new Padding(3, 4, 3, 4);
             btnUrgentAction.Name = "btnUrgentAction";
-            btnUrgentAction.Size = new Size(886, 34);
+            btnUrgentAction.Size = new Size(1015, 45);
             btnUrgentAction.TabIndex = 5;
             btnUrgentAction.Text = "• Urgent Action Required";
             btnUrgentAction.TextAlign = ContentAlignment.MiddleLeft;
@@ -302,9 +312,9 @@
             label4.BackColor = Color.Transparent;
             label4.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.White;
-            label4.Location = new Point(12, 14);
+            label4.Location = new Point(14, 19);
             label4.Name = "label4";
-            label4.Size = new Size(468, 28);
+            label4.Size = new Size(587, 35);
             label4.TabIndex = 2;
             label4.Text = "Spoilage Risk (Immediate Attention Required)";
             // 
@@ -312,16 +322,17 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI Black", 30F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(20, 12);
+            label1.Location = new Point(23, 16);
             label1.Name = "label1";
-            label1.Size = new Size(140, 54);
+            label1.Size = new Size(177, 67);
             label1.TabIndex = 5;
             label1.Text = "Alerts";
             // 
             // kryptonGroup1
             // 
             kryptonGroup1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            kryptonGroup1.Location = new Point(702, 251);
+            kryptonGroup1.Location = new Point(802, 335);
+            kryptonGroup1.Margin = new Padding(3, 4, 3, 4);
             // 
             // kryptonGroup1.Panel
             // 
@@ -329,8 +340,8 @@
             kryptonGroup1.Panel.Controls.Add(label12);
             kryptonGroup1.Panel.Controls.Add(label2);
             kryptonGroup1.Panel.Controls.Add(label5);
-            kryptonGroup1.Panel.Padding = new Padding(5);
-            kryptonGroup1.Size = new Size(365, 160);
+            kryptonGroup1.Panel.Padding = new Padding(6, 7, 6, 7);
+            kryptonGroup1.Size = new Size(417, 213);
             kryptonGroup1.StateCommon.Back.Color1 = Color.White;
             kryptonGroup1.StateCommon.Border.Rounding = 10F;
             kryptonGroup1.TabIndex = 9;
@@ -341,9 +352,9 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(15, 49);
+            label3.Location = new Point(17, 65);
             label3.Name = "label3";
-            label3.Size = new Size(99, 17);
+            label3.Size = new Size(127, 23);
             label3.TabIndex = 18;
             label3.Text = "Total Deliveries:";
             // 
@@ -353,9 +364,9 @@
             label12.BackColor = Color.Transparent;
             label12.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label12.ForeColor = Color.Black;
-            label12.Location = new Point(258, 28);
+            label12.Location = new Point(295, 37);
             label12.Name = "label12";
-            label12.Size = new Size(91, 13);
+            label12.Size = new Size(115, 19);
             label12.TabIndex = 17;
             label12.Text = "REPLENISH PLAN";
             // 
@@ -366,9 +377,9 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(621, 217);
+            label2.Location = new Point(711, 289);
             label2.Name = "label2";
-            label2.Size = new Size(56, 13);
+            label2.Size = new Size(73, 19);
             label2.TabIndex = 16;
             label2.Text = "All Active";
             label2.TextAlign = ContentAlignment.MiddleRight;
@@ -379,16 +390,17 @@
             label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(10, 11);
+            label5.Location = new Point(11, 15);
             label5.Name = "label5";
-            label5.Size = new Size(112, 28);
+            label5.Size = new Size(138, 35);
             label5.TabIndex = 4;
             label5.Text = "Low stock";
             // 
             // kryptonGroup2
             // 
             kryptonGroup2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            kryptonGroup2.Location = new Point(702, 422);
+            kryptonGroup2.Location = new Point(802, 563);
+            kryptonGroup2.Margin = new Padding(3, 4, 3, 4);
             // 
             // kryptonGroup2.Panel
             // 
@@ -396,8 +408,8 @@
             kryptonGroup2.Panel.Controls.Add(label13);
             kryptonGroup2.Panel.Controls.Add(label6);
             kryptonGroup2.Panel.Controls.Add(label8);
-            kryptonGroup2.Panel.Padding = new Padding(5);
-            kryptonGroup2.Size = new Size(365, 160);
+            kryptonGroup2.Panel.Padding = new Padding(6, 7, 6, 7);
+            kryptonGroup2.Size = new Size(417, 213);
             kryptonGroup2.StateCommon.Back.Color1 = Color.FromArgb(246, 243, 235);
             kryptonGroup2.StateCommon.Border.Rounding = 10F;
             kryptonGroup2.TabIndex = 10;
@@ -408,9 +420,9 @@
             label7.BackColor = Color.Transparent;
             label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.Black;
-            label7.Location = new Point(15, 49);
+            label7.Location = new Point(17, 65);
             label7.Name = "label7";
-            label7.Size = new Size(99, 17);
+            label7.Size = new Size(127, 23);
             label7.TabIndex = 18;
             label7.Text = "Total Deliveries:";
             // 
@@ -420,9 +432,9 @@
             label13.BackColor = Color.Transparent;
             label13.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label13.ForeColor = Color.Black;
-            label13.Location = new Point(271, 28);
+            label13.Location = new Point(310, 37);
             label13.Name = "label13";
-            label13.Size = new Size(78, 13);
+            label13.Size = new Size(98, 19);
             label13.TabIndex = 17;
             label13.Text = "0 SCHEDULED";
             // 
@@ -433,9 +445,9 @@
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(621, 217);
+            label6.Location = new Point(711, 289);
             label6.Name = "label6";
-            label6.Size = new Size(56, 13);
+            label6.Size = new Size(73, 19);
             label6.TabIndex = 16;
             label6.Text = "All Active";
             label6.TextAlign = ContentAlignment.MiddleRight;
@@ -446,15 +458,15 @@
             label8.BackColor = Color.Transparent;
             label8.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             label8.ForeColor = Color.Black;
-            label8.Location = new Point(10, 11);
+            label8.Location = new Point(11, 15);
             label8.Name = "label8";
-            label8.Size = new Size(194, 28);
+            label8.Size = new Size(241, 35);
             label8.TabIndex = 4;
             label8.Text = "Pick-up reminders";
             // 
             // ucAlerts
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 238);
             Controls.Add(kryptonGroup2);
@@ -462,9 +474,10 @@
             Controls.Add(pnlTopFarmers);
             Controls.Add(pnlSpoilageRisk);
             Controls.Add(label1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "ucAlerts";
-            Padding = new Padding(20, 0, 20, 20);
-            Size = new Size(1090, 749);
+            Padding = new Padding(23, 0, 23, 27);
+            Size = new Size(1246, 999);
             ((System.ComponentModel.ISupportInitialize)pnlTopFarmers.Panel).EndInit();
             pnlTopFarmers.Panel.ResumeLayout(false);
             pnlTopFarmers.Panel.PerformLayout();

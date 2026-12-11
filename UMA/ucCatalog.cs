@@ -40,6 +40,12 @@ namespace UMA
             Controls.Add(_tabs);
             Controls.Add(bottom);
             Controls.Add(top);
+            Ui.Polish(this);
+            _vegGrid.CellFormatting += (_, e) =>
+            {
+                if ($"{e.Value}" == "In use") e.CellStyle!.ForeColor = Color.Green;
+                else if ($"{e.Value}" == "Not used yet") e.CellStyle!.ForeColor = Color.Chocolate;
+            };
 
             _search.TextChanged += (_, _) => Render();
             _category.SelectedIndexChanged += (_, _) => Render();

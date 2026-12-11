@@ -8,6 +8,7 @@ namespace UMA
         public ucFarmers()
         {
             InitializeComponent();
+            btnUrgentAction.Visible = false; // leftover red button on the ranking card
             var g = dataGridViewRecentStockActivity;
             g.ReadOnly = true; g.AllowUserToAddRows = false;
             g.SelectionMode = DataGridViewSelectionMode.FullRowSelect;

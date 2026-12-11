@@ -43,6 +43,7 @@ public static class AccountService
         using var db = Db.Open();
         var member = await db.StaffMembers.Include(x => x.Account).FirstOrDefaultAsync(x => x.StaffId == staffId && x.DeletedAt == null);
         if (member == null) return "Wrong name or PIN.";
+        if (member.Role.Trim().Equals("driver", StringComparison.OrdinalIgnoreCase)) return "Drivers can't log in.";
         var account = member.Account;
 
         var now = Logic.Now();
@@ -81,6 +82,7 @@ public static class AccountService
         await db.SaveChangesAsync();
 
         Session.User = new SignedInUser(member.StaffId, member.Name, account.Role == "Admin");
+        ActivityLog.Add("Logged in");
         return null;
     }
 }

@@ -21,7 +21,7 @@ public static class Db
     // Same start-up work the website did. Returns messages the user should see.
     public static List<string> Initialize()
     {
-        _options = new DbContextOptionsBuilder<UmaDb>().UseSqlServer(ReadConnectionString()).Options;
+        _options = new DbContextOptionsBuilder<UmaDb>().UseSqlServer(ReadConnectionString()).AddInterceptors(new ActivityLog()).Options;
         var notes = new List<string>();
 
         using var db = Open();
@@ -37,6 +37,20 @@ public static class Db
         db.Database.ExecuteSqlRaw("IF COL_LENGTH('delivery', 'delivery_destination') IS NULL ALTER TABLE delivery ADD delivery_destination NVARCHAR(250) NULL");
         db.Database.ExecuteSqlRaw("IF COL_LENGTH('delivery', 'estimated_distance_km') IS NULL ALTER TABLE delivery ADD estimated_distance_km DECIMAL(7,2) NULL");
         db.Database.ExecuteSqlRaw("IF COL_LENGTH('delivery', 'estimated_duration_minutes') IS NULL ALTER TABLE delivery ADD estimated_duration_minutes INT NULL");
+
+        db.Database.ExecuteSqlRaw("IF OBJECT_ID('activity_log') IS NULL CREATE TABLE activity_log (log_id INT IDENTITY PRIMARY KEY, " +
+            "logged_at DATETIME2 NOT NULL, user_name NVARCHAR(100) NOT NULL, action NVARCHAR(300) NOT NULL)");
+        db.Database.ExecuteSqlRaw("IF COL_LENGTH('activity_log', 'log_id') IS NULL EXEC sp_rename 'activity_log.id', 'log_id', 'COLUMN'");
+
+        // Links each log entry to its login account. The name is kept, so history survives if the account is purged.
+        db.Database.ExecuteSqlRaw("IF COL_LENGTH('activity_log', 'user_id') IS NULL BEGIN " +
+            "ALTER TABLE activity_log ADD user_id INT NULL CONSTRAINT fk_activity_log_user FOREIGN KEY REFERENCES user_account(user_id) ON DELETE SET NULL; " +
+            "IF COL_LENGTH('activity_log', 'staff_id') IS NOT NULL " +
+            "EXEC('UPDATE a SET user_id = u.user_id FROM activity_log a JOIN user_account u ON u.staff_id = a.staff_id') " +
+            "ELSE EXEC('UPDATE a SET user_id = u.user_id FROM activity_log a JOIN staff s ON s.name = a.user_name " +
+            "JOIN user_account u ON u.staff_id = s.staff_id WHERE (SELECT COUNT(*) FROM staff x WHERE x.name = a.user_name) = 1'); END");
+        // Removes the earlier link to staff, if it was ever added
+        db.Database.ExecuteSqlRaw("IF COL_LENGTH('activity_log', 'staff_id') IS NOT NULL ALTER TABLE activity_log DROP CONSTRAINT fk_activity_log_staff, COLUMN staff_id");
 
         // Brand-new database: create the first Admin so someone can log in
         if (!db.StaffMembers.Any())

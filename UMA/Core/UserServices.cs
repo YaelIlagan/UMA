@@ -38,7 +38,11 @@ public static class UsersService
         error = Rules.Phone(contact, "Contact", out var phone);
         if (error != null) return error;
 
-        if (pin.Length == 0) { if (id == null) return "PIN is required."; }
+        // Drivers are only records for pick-ups; they never log in, so they get no PIN
+        var isDriver = role.Trim().Equals("driver", StringComparison.OrdinalIgnoreCase);
+        if (isDriver) pin = "";
+
+        if (pin.Length == 0) { if (id == null && !isDriver) return "PIN is required."; }
         else if (!Auth.ValidPin(pin)) return "PIN must be exactly 4 digits.";
         else if (Auth.WeakPin(pin)) return "That PIN is too easy to guess (like 1234 or 1111). Choose another.";
 

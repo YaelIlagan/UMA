@@ -117,4 +117,72 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAIBwAAAEAIACYDgAAFgAAACgAAAAgAAAAOAAAAAEAIAAAAAAAAA4AABMLAAATCwAAAAAAAAAA
+        AABFhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9HhTX/SIY2/0iG
+        Nv9Ihjb/SIY2/0iGNv9Ihjb/SIY2/0mHOP9Hhjb/SIY2/0iGNv9Ihjb/SIY2/0iGNv9Ihjb/RoU1/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9EhDL/WJJJ/3am
+        av93qGz/d6hs/3eobP93qGz/d6hs/3ana/+Xv5D/uNa1/4WyfP92p2v/d6hs/3eobP93qGz/d6hs/3eo
+        bP9wo2T/Too9/0WEMv9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9toGD/jLaD/4m0gP+Hs37/iLN+/4izfv+Is37/h7N+/8viy//1//r/q8ym/4ayfP+Is37/iLN+/4iz
+        fv+Is37/irWB/4m0gP9Zkkr/RIMy/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/22hYf+LtoL/ZppX/0+JPv9Qij//UIo//1CKP/9QiT//ttSz//T/+f+HsX3/Toc7/1CK
+        P/9Qij//UIo//1GKP/93pmv/ibWA/1qTS/9EgzL/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/baFh/4u2gv9Yj0j/Ongk/zt5Jv87eSb/O3km/zt5Jv+uzqr/9P/5/3mm
+        bP84dyL/O3km/zt5Jv87eSb/PHom/2+hYv+KtYH/WpNL/0SDMv9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9toWH/i7aC/1mQSP87eSX/PHon/zx6J/88eif/PHon/6/O
+        qv/0//n/eadt/zl4I/88eif/PHon/zx6J/89eij/cKFj/4q1gf9ak0v/RIMy/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/22hYf+LtoL/WZBI/zt5Jf88eif/PHon/zx6
+        J/88eif/r86q//T/+f95p23/OXgj/zx6J/88eif/PHon/z16KP9woWP/irWB/1qTS/9EgzL/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/baFh/4u2gv9ZkEj/O3kl/zx6
+        J/88eif/O3km/zl4JP+uzan/9P/5/3mnbf85eCP/PHon/zx6J/88eif/PXoo/3ChY/+KtYH/WpNL/0SD
+        Mv9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9toWH/i7aC/1mQ
+        SP87eSX/PHon/zt5Jv9RiT7/gq13/9Hn0v/y//f/eadt/zl4I/88eif/PHon/zx6J/89eij/cKFj/4q1
+        gf9ak0v/RIMy/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/22h
+        Yf+LtoL/WZBI/zt5Jf87eSX/YZVR/8vjy//x/vb/8//4//H+9f95p23/OXgj/zx6J/88eif/PHon/z16
+        KP9woWP/irWB/1qTS/9EgzL/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/baFh/4u2gv9ZkEj/Onkl/0SAMP+61rf/9P/5/+T15//w/fT/8f72/3mmbP84dyP/PHon/zx6
+        J/88eif/PXoo/3ChY/+KtYH/WpNL/0SDMv9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9toWH/i7aC/1mQSP85eCP/XJFL/+Lz5P/y//f/6vnu//L/9//x/vb/hK95/z17
+        KP86eSX/PHon/zx6J/89eij/cKFj/4q1gf9ak0v/RIMy/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/2ygX/+LtoL/W5FK/zl3I/9illP/5fXo//P/+P/l9ej/5fbp//P/
+        +P/d8N//tdKx/3GhZP8/fCr/O3om/z17KP9xomT/ibSA/1mSSv9EgzL/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9EgzL/ZptY/4u2gv9jmFT/O3km/0SAMP9/q3P/irOA/2SX
+        VP+tzan/9P/6/+378f/z/vj/5/br/4exff88eij/QX0s/3mobf+Gsn3/U45D/0SDMv9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0SDMv9Zkkr/ibSA/3amav9AfSz/O3km/zp4
+        JP85eCT/OHci/4qzgP/0//n/xd7E/5m+kv/o9+z/3/Hh/16TTf9LhTj/hbF7/36sdP9LiDr/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0uJOv99rHL/h7N+/1SM
+        Q/87eSb/PHon/zx6J/86eSX/WY9I/9vt3P/q+e7/krmJ/7PRr//1//r/lbuM/2eaWf+LtoP/a59e/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQy/2OZ
+        Vf+KtYH/eqlu/0eDNP87eSb/PHon/zx6J/88eif/g654/+j37P/v+/T/4fPk//T/+f/D3cL/hrJ8/4Ow
+        ef9TjkL/RIMy/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/Soc4/3Wmaf+LtoL/dqZq/0uGOf88eib/O3km/zt5Jv8+eyn/eaZs/8rhyf/t+/H/8//4/83k
+        zf+KtYH/ZJpW/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9EhDL/T4s//3ipbf+LtoL/gK52/2SYVf9Nhzv/RIAw/0J/Lv9EgDH/Y5dT/5zB
+        lf+z0q//msCT/2qeXf9Ihjb/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9EhDL/TYo8/26hYv+Gsn3/i7aD/4ayfP9+rHP/fKpx/4Ct
+        df+Hs37/ibSA/3+tdf9hmFP/R4Y2/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9EhDL/R4U1/1eRR/9uoWH/faxy/4Ow
+        ef+EsXv/gq94/3mpbf9mnFn/UIxA/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RIMy/0WE
+        NP9Khzn/T4s+/1GNQf9Nijz/SIY3/0WEMv9EhDL/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9EhDL/RIMy/0SEMv9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WE
+        M/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/0WEM/9FhDP/RYQz/wAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+</value>
+  </data>
 </root>

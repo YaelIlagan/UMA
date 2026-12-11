@@ -37,6 +37,21 @@ namespace UMA
             grid.AllowUserToDeleteRows = false;
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
+
+            // Colored text so the status is easy to spot
+            grid.CellFormatting += (_, e) =>
+            {
+                if (e.ColumnIndex != 4) return;
+                e.CellStyle!.ForeColor = $"{e.Value}" switch
+                {
+                    "Spoiling" => Color.Firebrick,
+                    "Sell soon" => Color.Chocolate,
+                    "Fresh" or "In" => Color.Green,
+                    "Out" => Color.Red,
+                    _ => Color.Black
+                };
+            };
+
             AddButtons();
             Load += async (_, _) => await Reload();
             Disposed += (_, _) => _tips.Dispose();
@@ -51,16 +66,24 @@ namespace UMA
                 Location = new Point(Width - 443, 22),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,
             };
-            bar.Controls.Add(MakeButton("Stock In", () => new FrmStockIn()));
-            bar.Controls.Add(MakeButton("Stock Out", () => new FrmStockOut()));
-            if (Session.IsAdmin) bar.Controls.Add(MakeButton("Log Reject", () => new FrmReject()));
+            bar.Controls.Add(MakeButton("Stock In", Color.SeaGreen, () => new FrmStockIn()));
+            bar.Controls.Add(MakeButton("Stock Out", Color.RoyalBlue, () => new FrmStockOut()));
+            if (Session.IsAdmin) bar.Controls.Add(MakeButton("Log Reject", Color.Firebrick, () => new FrmReject()));
             Controls.Add(bar);
             bar.BringToFront();
         }
 
-        private Button MakeButton(string text, Func<Form> create)
+        private Button MakeButton(string text, Color color, Func<Form> create)
         {
-            var button = new Button { Text = text, Size = new Size(120, 36) };
+            var button = new Button
+            {
+                Text = text,
+                Size = new Size(120, 36),
+                BackColor = color,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold)
+            };
             button.Click += async (_, _) =>
             {
                 using var form = create();

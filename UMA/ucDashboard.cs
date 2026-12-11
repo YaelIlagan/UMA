@@ -28,6 +28,26 @@ namespace UMA
             btnNewMovement.Click += (_, _) => menu.Show(btnNewMovement, new Point(0, btnNewMovement.Height));
             Disposed += (_, _) => menu.Dispose();
 
+
+            // Colored text so the status is easy to spot
+            dataGridViewRecentStockActivity.CellFormatting += (_, e) =>
+            {
+                if (e.ColumnIndex != 1) return;
+                e.CellStyle!.ForeColor = $"{e.Value}" switch
+                {
+                    "Spoiling" => Color.Firebrick,
+                    "Sell soon" => Color.Chocolate,
+                    "Fresh" or "In" => Color.Green,
+                    "Out" => Color.Red,
+                    _ => Color.Black
+                };
+            };
+
+            // Calendar: pick a date to see that day and the 7 days ending on it
+            dateTimePickerDashboard.Value = DateTime.Today;
+            dateTimePickerDashboard.MaxDate = DateTime.Today;
+            dateTimePickerDashboard.ValueChanged += async (_, _) => await Reload();
+
             Load += async (_, _) => await Reload();
             SizeChanged += (_, _) => LayoutDashboard();
             LayoutDashboard();
@@ -157,10 +177,11 @@ namespace UMA
             {
                 using var db = Db.Open();
                 await Logic.SyncAlerts(db);
-                var weekStart = Logic.Today().AddDays(-6);
+                var day = DateOnly.FromDateTime(dateTimePickerDashboard.Value);
+                var weekStart = day.AddDays(-6);
 
                 var rejects = await db.Rejects.AsNoTracking().Include(r => r.StockIn)
-                    .Where(r => r.DateRecorded >= weekStart).ToListAsync();
+                    .Where(r => r.DateRecorded >= weekStart && r.DateRecorded <= day).ToListAsync();
                 lblKgLoss.Text = $"{rejects.Sum(r => r.QuantityKg):0.##} kg";
                 lblPriceLoss.Text = $"{rejects.Sum(r => r.QuantityKg * r.StockIn.PricePerKg):N0}";
                 btnUrgentAction.Text = $"• {await db.Alerts.CountAsync(a => a.Status == "Open")} open alerts";
@@ -182,7 +203,7 @@ namespace UMA
                 var ins = await db.StockIns.AsNoTracking().Include(s => s.Vegetable).Include(s => s.Farmer).ToListAsync();
                 var outs = await db.StockOuts.AsNoTracking().Include(o => o.Vegetable).ToListAsync();
 
-                var top = ins.Where(s => s.DateReceived >= weekStart).GroupBy(s => s.FarmerId)
+                var top = ins.Where(s => s.DateReceived >= weekStart && s.DateReceived <= day).GroupBy(s => s.FarmerId)
                     .Select(g => (g.First().Farmer, Kg: g.Sum(s => s.QuantityKg)))
                     .OrderByDescending(x => x.Kg).Take(3).ToList();
                 var cards = new[] {
@@ -196,11 +217,12 @@ namespace UMA
                     cards[i].Item2.Text = has ? top[i].Farmer.FarmLocation : "";
                     cards[i].Item3.Text = has ? $"{top[i].Kg:0.##} KG" : "";
                 }
-                lblTotalDeliveries.Text = $"Batches this week: {ins.Count(s => s.DateReceived >= weekStart)}";
+                lblTotalDeliveries.Text = $"Batches this week: {ins.Count(s => s.DateReceived >= weekStart && s.DateReceived <= day)}";
 
                 dataGridViewRecentStockActivity.Rows.Clear();
                 var activity = ins.Select(s => (s.Vegetable.Name, Type: "In", Kg: s.QuantityKg, Date: s.DateReceived))
                     .Concat(outs.Select(o => (o.Vegetable.Name, Type: "Out", Kg: o.QuantityKg, Date: o.DateSold)))
+                    .Where(a => day >= Logic.Today() || a.Date == day)
                     .OrderByDescending(a => a.Date).Take(100);
                 foreach (var a in activity)
                     dataGridViewRecentStockActivity.Rows.Add(a.Name, a.Type, $"{a.Kg:0.##} kg", a.Date.ToString("MMM d"));

@@ -2,39 +2,22 @@ using UMA.Core;
 
 namespace UMA
 {
-    // Built in code, so it has no Designer file
+    // Built in code, so it has no Designer file. Same look as the other pop-ups (Ui.BuildForm).
     internal sealed class FrmReject : Form
     {
-        private readonly ComboBox _batch = new() { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList };
-        private readonly TextBox _kg = new() { Width = 330 };
-        private readonly TextBox _reason = new() { Width = 330, MaxLength = 200 };
-        private readonly Button _save = new() { Text = "Save", Size = new Size(100, 35), Enabled = false };
+        private readonly ComboBox _batch = new() { DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly TextBox _kg = new();
+        private readonly TextBox _reason = new() { MaxLength = 200 };
+        private readonly Button _save;
 
         public FrmReject()
         {
-            Text = "Log Reject";
-            AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = MinimizeBox = false;
-            StartPosition = FormStartPosition.CenterScreen;
+            _save = Ui.BuildForm(this, "Log Reject",
+                ("Batch (oldest first)", _batch),
+                ("Reject weight (kg)", _kg),
+                ("Reason", _reason));
 
-            var cancel = new Button { Text = "Cancel", Size = new Size(100, 35), DialogResult = DialogResult.Cancel };
-            var buttons = new FlowLayoutPanel { AutoSize = true };
-            buttons.Controls.AddRange(new Control[] { _save, cancel });
-
-            var layout = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Padding = new Padding(20) };
-            layout.Controls.AddRange(new Control[]
-            {
-                new Label { Text = "Batch (oldest first)", AutoSize = true }, _batch,
-                new Label { Text = "Reject weight (kg)", AutoSize = true }, _kg,
-                new Label { Text = "Reason", AutoSize = true }, _reason,
-                buttons,
-            });
-            Controls.Add(layout);
-
-            CancelButton = cancel;
+            _save.Enabled = false;      // until the batches are loaded
             _save.Click += Save;
             Load += LoadBatches;
         }
@@ -49,11 +32,6 @@ namespace UMA
                 _save.Enabled = true;
             }
             catch (Exception ex) { Ui.Error(ex.GetBaseException().Message); }
-        }
-
-        private void InitializeComponent()
-        {
-
         }
 
         private async void Save(object? sender, EventArgs e)
@@ -71,4 +49,4 @@ namespace UMA
             finally { _save.Enabled = true; }
         }
     }
-}
+}   

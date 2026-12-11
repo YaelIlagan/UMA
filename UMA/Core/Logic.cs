@@ -387,7 +387,7 @@ public static class Logic
     public static readonly string[] BuyerTypes =
     {
         "Public market", "Sari-sari store", "Restaurant / Carinderia", "Grocery / Supermarket",
-        "Wholesaler / Trader", "Hotel / Catering", "School / Hospital / Institution", "Individual / Household",
+        "Wholesale",
     };
 
     // Farm locations are written like "Bustos, Bulacan": the province is the part after the last comma.

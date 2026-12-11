@@ -7,6 +7,7 @@ namespace UMA
         public FrmStockIn()
         {
             InitializeComponent();
+            Text = "Stock In";
 
             var today = Logic.Today().ToDateTime(TimeOnly.MinValue);
             dateTimePickerDateReceived.MinDate = today.AddDays(-30);

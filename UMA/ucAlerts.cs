@@ -15,11 +15,27 @@ namespace UMA
         public ucAlerts()
         {
             InitializeComponent();
+            btnUrgentAction.Visible = false; // leftover placeholder button
             var g = dataGridViewRecentStockActivity;
             g.ReadOnly = true; g.AllowUserToAddRows = false;
             g.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             button1.Click += async (_, _) => await MarkHandled();
             MakeReadable();
+            ColorCards();
+
+            // Colored text so the status is easy to spot
+            dataGridViewRecentStockActivity.CellFormatting += (_, e) =>
+            {
+                if (e.ColumnIndex != 1) return;
+                e.CellStyle!.ForeColor = $"{e.Value}" switch
+                {
+                    "Spoiling" => Color.Firebrick,
+                    "Sell soon" => Color.Chocolate,
+                    "Fresh" or "In" => Color.Green,
+                    "Out" => Color.RoyalBlue,
+                    _ => Color.Black
+                };
+            };
             SizeChanged += (_, _) => Arrange();
             Load += async (_, _) => { Arrange(); await Reload(); Arrange(); };
         }
@@ -43,6 +59,35 @@ namespace UMA
             button1.Padding = Padding.Empty;
             button1.TextAlign = ContentAlignment.MiddleCenter;
             button1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        }
+
+        // Each side card gets its own color: red = risk, orange = low, green = schedule
+        private void ColorCards()
+        {
+            foreach (var (title, details, color) in new[] {
+                (label14, label11, Color.Firebrick),
+                (label5, label3, Color.FromArgb(180, 83, 9)),
+                (label8, label7, Color.FromArgb(22, 101, 52)) })
+            {
+                title.ForeColor = color;
+                details.ForeColor = Color.FromArgb(55, 65, 81);
+
+                // The small heading becomes a colored tag at the top right
+                var card = title.Parent!;
+                foreach (var tag in card.Controls.OfType<Label>().Where(l => l != title && l != details).ToList())
+                {
+                    tag.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                    tag.ForeColor = Color.White;
+                    tag.BackColor = color;
+                    tag.Padding = new Padding(8, 4, 8, 4);
+                    tag.AutoSize = true;
+                    tag.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                    void Place() => tag.Location = new Point(card.Width - tag.Width - 14, title.Top);
+                    card.SizeChanged += (_, _) => Place();
+                    tag.SizeChanged += (_, _) => Place();
+                    Place();
+                }
+            }
         }
 
         // Any label smaller than 10.5 is raised to 10.5

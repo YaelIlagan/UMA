@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmNewPickup));
             button1 = new Button();
             txtRoadDistance = new TextBox();
             label6 = new Label();
@@ -410,6 +411,7 @@
             Controls.Add(btnLogIn);
             Controls.Add(label1);
             Controls.Add(cbFarmerSupplier);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmNewPickup";
             StartPosition = FormStartPosition.CenterScreen;

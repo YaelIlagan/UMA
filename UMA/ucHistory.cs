@@ -40,6 +40,14 @@ namespace UMA
             var top = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(12) };
             top.Controls.AddRange(new Control[] { Ui.Title("History"), _search, _range, _veg, _person, reset, stockIn, stockOut });
 
+            var log = new Button { Text = "Activity log", AutoSize = true };
+            log.Click += (_, _) =>
+            {
+                using var form = new FrmActivityLog();
+                form.ShowDialog(FindForm());
+            };
+            top.Controls.Add(log);
+
             var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 52, Padding = new Padding(12, 8, 12, 8) };
             bottom.Controls.AddRange(new Control[] { _delete, _note });
 
@@ -48,6 +56,7 @@ namespace UMA
             Controls.Add(bottom);
             Controls.Add(_summary);
             Controls.Add(top);
+            Ui.Polish(this);
 
             _search.TextChanged += (_, _) => Render();
             _range.SelectedIndexChanged += (_, _) => Render();

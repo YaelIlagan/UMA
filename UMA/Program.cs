@@ -31,6 +31,8 @@ namespace UMA
 
                 using var main = new MainForm();
                 Application.Run(main);
+                // Recorded for both the Log Out button and closing the window
+                ActivityLog.Add("Logged out");
                 if (!main.LoggedOut) return;
                 Session.User = null;
             }

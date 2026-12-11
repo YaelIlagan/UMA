@@ -19,6 +19,30 @@ namespace UMA
         public ucLogistics()
         {
             InitializeComponent();
+            // These two labels had no function
+            label19.Visible = label20.Visible = false;
+
+            // On-time record: bars, line and totals use the full width of the card
+            var onTime = pnlStockPerVegetable.Panel;
+            void FitOnTime()
+            {
+                var right = onTime.ClientSize.Width - 20;
+                var left = pbar1.Left;
+                foreach (var bar in new[] { pbar1, pbar2, pbar3, pbar4 }) bar.Width = right - left;
+                foreach (var percent in new[] { lblPercentage1, lblPercentage2, lblPercentage3, lblPercentage4 })
+                {
+                    percent.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                    percent.Left = right - percent.Width;
+                }
+                label2.SetBounds(left, label2.Top, right - left, 1);
+                label5.Anchor = lbltargetdata.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                label5.Location = new Point(left, label2.Top + 12);
+                lbltargetdata.Location = new Point(right - lbltargetdata.Width, label2.Top + 12);
+            }
+            onTime.Resize += (_, _) => FitOnTime();
+            lbltargetdata.SizeChanged += (_, _) => FitOnTime();
+            lblPercentage1.SizeChanged += (_, _) => FitOnTime();
+            Load += (_, _) => FitOnTime();
 
             _linkFont = new Font(Font, FontStyle.Underline);
             Disposed += (_, _) => _linkFont.Dispose();

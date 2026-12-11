@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmLogIn));
             label3 = new Label();
             label2 = new Label();
             checkboxShowPassword = new CheckBox();
@@ -40,12 +41,13 @@
             // 
             // label3
             // 
+            label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(88, 160);
+            label3.Location = new Point(79, 213);
             label3.Name = "label3";
-            label3.Size = new Size(208, 17);
+            label3.Size = new Size(275, 23);
             label3.TabIndex = 15;
             label3.Text = "Pick your name and type your PIN.";
             // 
@@ -54,9 +56,9 @@
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(31, 263);
+            label2.Location = new Point(35, 351);
             label2.Name = "label2";
-            label2.Size = new Size(30, 17);
+            label2.Size = new Size(38, 23);
             label2.TabIndex = 14;
             label2.Text = "PIN";
             // 
@@ -66,10 +68,11 @@
             checkboxShowPassword.AutoSize = true;
             checkboxShowPassword.BackColor = Color.Transparent;
             checkboxShowPassword.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            checkboxShowPassword.Location = new Point(250, 263);
+            checkboxShowPassword.Location = new Point(282, 351);
+            checkboxShowPassword.Margin = new Padding(3, 4, 3, 4);
             checkboxShowPassword.Name = "checkboxShowPassword";
             checkboxShowPassword.RightToLeft = RightToLeft.Yes;
-            checkboxShowPassword.Size = new Size(107, 17);
+            checkboxShowPassword.Size = new Size(126, 23);
             checkboxShowPassword.TabIndex = 13;
             checkboxShowPassword.Text = "Show Password";
             checkboxShowPassword.UseVisualStyleBackColor = false;
@@ -84,9 +87,10 @@
             btnLogIn.FlatStyle = FlatStyle.Flat;
             btnLogIn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogIn.ForeColor = Color.White;
-            btnLogIn.Location = new Point(27, 331);
+            btnLogIn.Location = new Point(31, 441);
+            btnLogIn.Margin = new Padding(3, 4, 3, 4);
             btnLogIn.Name = "btnLogIn";
-            btnLogIn.Size = new Size(330, 35);
+            btnLogIn.Size = new Size(377, 47);
             btnLogIn.TabIndex = 12;
             btnLogIn.Text = "Log In";
             btnLogIn.UseVisualStyleBackColor = false;
@@ -96,9 +100,9 @@
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(31, 201);
+            label1.Location = new Point(35, 268);
             label1.Name = "label1";
-            label1.Size = new Size(44, 17);
+            label1.Size = new Size(57, 23);
             label1.TabIndex = 11;
             label1.Text = "Name";
             // 
@@ -107,9 +111,10 @@
             txtPin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtPin.BackColor = Color.White;
             txtPin.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPin.Location = new Point(27, 284);
+            txtPin.Location = new Point(31, 379);
+            txtPin.Margin = new Padding(3, 4, 3, 4);
             txtPin.Name = "txtPin";
-            txtPin.Size = new Size(330, 25);
+            txtPin.Size = new Size(377, 29);
             txtPin.TabIndex = 10;
             // 
             // cbName
@@ -118,26 +123,28 @@
             cbName.BackColor = Color.White;
             cbName.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cbName.FormattingEnabled = true;
-            cbName.Location = new Point(27, 222);
+            cbName.Location = new Point(31, 296);
+            cbName.Margin = new Padding(3, 4, 3, 4);
             cbName.Name = "cbName";
-            cbName.Size = new Size(330, 28);
+            cbName.Size = new Size(377, 33);
             cbName.TabIndex = 9;
             // 
             // pnlLogo
             // 
             pnlLogo.BackgroundImage = Properties.Resources.Logo_Uma_Log_In;
             pnlLogo.BackgroundImageLayout = ImageLayout.None;
-            pnlLogo.Location = new Point(132, 29);
+            pnlLogo.Location = new Point(151, 39);
+            pnlLogo.Margin = new Padding(3, 4, 3, 4);
             pnlLogo.Name = "pnlLogo";
-            pnlLogo.Size = new Size(120, 119);
+            pnlLogo.Size = new Size(121, 117);
             pnlLogo.TabIndex = 8;
             // 
             // FrmLogIn
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 238);
-            ClientSize = new Size(384, 393);
+            ClientSize = new Size(437, 513);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(checkboxShowPassword);
@@ -146,11 +153,13 @@
             Controls.Add(txtPin);
             Controls.Add(cbName);
             Controls.Add(pnlLogo);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
-            MaximumSize = new Size(400, 432);
-            MinimumSize = new Size(400, 432);
+            MaximumSize = new Size(455, 560);
+            MinimumSize = new Size(455, 560);
             Name = "FrmLogIn";
-            Padding = new Padding(2, 2, 2, 2);
+            Padding = new Padding(2, 3, 2, 3);
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Log In";
             ResumeLayout(false);

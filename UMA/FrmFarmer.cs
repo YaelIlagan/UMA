@@ -21,30 +21,10 @@ namespace UMA
         public FrmFarmer(int? id = null)
         {
             _id = id;
-            Text = id == null ? "Add Farmer" : "Edit Farmer";
-            AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            StartPosition = FormStartPosition.CenterParent;
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = MinimizeBox = false;
-
-            var table = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Padding = new Padding(12) };
-            void Row(string label, Control input)
-            {
-                input.Width = 250;
-                table.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left });
-                table.Controls.Add(input);
-            }
-            Row("Name", _name);
-            Row("Contact number", _contact);
-            Row("Farm location", _location);
-            Row("Harvest schedule", _schedule);
-            Row("Reliability (0-100)", _rating);
-
-            var save = new Button { Text = "Save", AutoSize = true, Anchor = AnchorStyles.Right };
+            var save = Ui.BuildForm(this, id == null ? "Add Farmer" : "Edit Farmer",
+                ("Name", _name), ("Contact number", _contact), ("Farm location", _location),
+                ("Harvest schedule", _schedule), ("Reliability (0-100)", _rating));
             save.Click += async (_, _) => await Save();
-            table.Controls.Add(save, 1, 5);
-            Controls.Add(table);
-            AcceptButton = save;
             Load += async (_, _) => await Fill();
         }
 

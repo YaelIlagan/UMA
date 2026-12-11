@@ -24,6 +24,13 @@ namespace UMA
             _role.Items.AddRange(new object[] { "Owner / Admin", "Manager", "Cashier", "Driver", "Warehouse Staff" });
             _pin.KeyPress += (_, e) => e.Handled = !char.IsControl(e.KeyChar) && !char.IsAsciiDigit(e.KeyChar);
 
+            // No PIN needed for a driver
+            _role.TextChanged += (_, _) =>
+            {
+                _pin.Enabled = !_role.Text.Trim().Equals("driver", StringComparison.OrdinalIgnoreCase);
+                if (!_pin.Enabled) _pin.Clear();
+            };
+
             if (row != null)
             {
                 _name.Text = row.Name;

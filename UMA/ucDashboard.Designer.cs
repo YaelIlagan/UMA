@@ -116,15 +116,16 @@ namespace UMA
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI Black", 30F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(20, 12);
+            label1.Location = new Point(23, 16);
             label1.Name = "label1";
-            label1.Size = new Size(235, 54);
+            label1.Size = new Size(296, 67);
             label1.TabIndex = 0;
             label1.Text = "Dashboard";
             // 
             // pnlSpoilage
             // 
-            pnlSpoilage.Location = new Point(20, 80);
+            pnlSpoilage.Location = new Point(23, 107);
+            pnlSpoilage.Margin = new Padding(3, 4, 3, 4);
             // 
             // pnlSpoilage.Panel
             // 
@@ -132,8 +133,8 @@ namespace UMA
             pnlSpoilage.Panel.Controls.Add(lblKgLoss);
             pnlSpoilage.Panel.Controls.Add(lblPriceLoss);
             pnlSpoilage.Panel.Controls.Add(label4);
-            pnlSpoilage.Panel.Padding = new Padding(5);
-            pnlSpoilage.Size = new Size(400, 240);
+            pnlSpoilage.Panel.Padding = new Padding(6, 7, 6, 7);
+            pnlSpoilage.Size = new Size(457, 320);
             pnlSpoilage.StateCommon.Back.Color1 = Color.FromArgb(174, 41, 32);
             pnlSpoilage.StateCommon.Border.Rounding = 10F;
             pnlSpoilage.TabIndex = 1;
@@ -146,9 +147,10 @@ namespace UMA
             btnUrgentAction.FlatStyle = FlatStyle.Flat;
             btnUrgentAction.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnUrgentAction.ForeColor = Color.White;
-            btnUrgentAction.Location = new Point(8, 190);
+            btnUrgentAction.Location = new Point(9, 256);
+            btnUrgentAction.Margin = new Padding(3, 4, 3, 4);
             btnUrgentAction.Name = "btnUrgentAction";
-            btnUrgentAction.Size = new Size(376, 34);
+            btnUrgentAction.Size = new Size(431, 45);
             btnUrgentAction.TabIndex = 5;
             btnUrgentAction.Text = "• Urgent Action Required";
             btnUrgentAction.TextAlign = ContentAlignment.MiddleLeft;
@@ -160,9 +162,9 @@ namespace UMA
             lblKgLoss.BackColor = Color.Transparent;
             lblKgLoss.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKgLoss.ForeColor = Color.White;
-            lblKgLoss.Location = new Point(11, 130);
+            lblKgLoss.Location = new Point(13, 173);
             lblKgLoss.Name = "lblKgLoss";
-            lblKgLoss.Size = new Size(66, 21);
+            lblKgLoss.Size = new Size(82, 28);
             lblKgLoss.TabIndex = 4;
             lblKgLoss.Text = "Kg Loss";
             lblKgLoss.TextAlign = ContentAlignment.MiddleLeft;
@@ -173,9 +175,9 @@ namespace UMA
             lblPriceLoss.BackColor = Color.Transparent;
             lblPriceLoss.Font = new Font("Segoe UI Black", 45F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPriceLoss.ForeColor = Color.White;
-            lblPriceLoss.Location = new Point(-4, 49);
+            lblPriceLoss.Location = new Point(-5, 65);
             lblPriceLoss.Name = "lblPriceLoss";
-            lblPriceLoss.Size = new Size(227, 81);
+            lblPriceLoss.Size = new Size(282, 100);
             lblPriceLoss.TabIndex = 3;
             lblPriceLoss.Text = "10,000";
             lblPriceLoss.TextAlign = ContentAlignment.MiddleLeft;
@@ -186,23 +188,24 @@ namespace UMA
             label4.BackColor = Color.Transparent;
             label4.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.White;
-            label4.Location = new Point(8, 6);
+            label4.Location = new Point(9, 8);
             label4.Name = "label4";
-            label4.Size = new Size(269, 28);
+            label4.Size = new Size(334, 35);
             label4.TabIndex = 2;
             label4.Text = "Lost to spoilage this week";
             // 
             // pnlRecentActivity
             // 
             pnlRecentActivity.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlRecentActivity.Location = new Point(21, 336);
+            pnlRecentActivity.Location = new Point(24, 448);
+            pnlRecentActivity.Margin = new Padding(3, 4, 3, 4);
             // 
             // pnlRecentActivity.Panel
             // 
             pnlRecentActivity.Panel.Controls.Add(dataGridViewRecentStockActivity);
             pnlRecentActivity.Panel.Controls.Add(label2);
-            pnlRecentActivity.Panel.Padding = new Padding(5);
-            pnlRecentActivity.Size = new Size(1046, 390);
+            pnlRecentActivity.Panel.Padding = new Padding(6, 7, 6, 7);
+            pnlRecentActivity.Size = new Size(1195, 520);
             pnlRecentActivity.StateCommon.Back.Color1 = Color.White;
             pnlRecentActivity.StateCommon.Border.Rounding = 10F;
             pnlRecentActivity.TabIndex = 2;
@@ -223,7 +226,7 @@ namespace UMA
             dataGridViewRecentStockActivity.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewRecentStockActivity.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewRecentStockActivity.Columns.AddRange(new DataGridViewColumn[] { Item, Type, Weight, Date });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = Color.White;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
@@ -233,7 +236,8 @@ namespace UMA
             dataGridViewRecentStockActivity.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridViewRecentStockActivity.EnableHeadersVisualStyles = false;
             dataGridViewRecentStockActivity.GridColor = Color.Silver;
-            dataGridViewRecentStockActivity.Location = new Point(8, 49);
+            dataGridViewRecentStockActivity.Location = new Point(9, 65);
+            dataGridViewRecentStockActivity.Margin = new Padding(3, 4, 3, 4);
             dataGridViewRecentStockActivity.Name = "dataGridViewRecentStockActivity";
             dataGridViewRecentStockActivity.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -244,24 +248,28 @@ namespace UMA
             dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewRecentStockActivity.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewRecentStockActivity.RowHeadersVisible = false;
-            dataGridViewRecentStockActivity.Size = new Size(1022, 171);
+            dataGridViewRecentStockActivity.RowHeadersWidth = 51;
+            dataGridViewRecentStockActivity.Size = new Size(1169, 228);
             dataGridViewRecentStockActivity.TabIndex = 36;
             // 
             // Item
             // 
             Item.HeaderText = "Item";
+            Item.MinimumWidth = 6;
             Item.Name = "Item";
             Item.Width = 250;
             // 
             // Type
             // 
             Type.HeaderText = "Type";
+            Type.MinimumWidth = 6;
             Type.Name = "Type";
             Type.Width = 250;
             // 
             // Weight
             // 
             Weight.HeaderText = "Weight";
+            Weight.MinimumWidth = 6;
             Weight.Name = "Weight";
             Weight.Width = 250;
             // 
@@ -269,6 +277,7 @@ namespace UMA
             // 
             Date.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             Date.HeaderText = "Date";
+            Date.MinimumWidth = 6;
             Date.Name = "Date";
             // 
             // label2
@@ -276,15 +285,16 @@ namespace UMA
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(10, 10);
+            label2.Location = new Point(11, 13);
             label2.Name = "label2";
-            label2.Size = new Size(221, 28);
+            label2.Size = new Size(275, 35);
             label2.TabIndex = 1;
             label2.Text = "Recent Stock Activity";
             // 
             // pnlStockPerVegetable
             // 
-            pnlStockPerVegetable.Location = new Point(426, 80);
+            pnlStockPerVegetable.Location = new Point(487, 107);
+            pnlStockPerVegetable.Margin = new Padding(3, 4, 3, 4);
             // 
             // pnlStockPerVegetable.Panel
             // 
@@ -300,7 +310,7 @@ namespace UMA
             pnlStockPerVegetable.Panel.Controls.Add(lblVegetable1);
             pnlStockPerVegetable.Panel.Controls.Add(lblKgActive);
             pnlStockPerVegetable.Panel.Controls.Add(label3);
-            pnlStockPerVegetable.Size = new Size(340, 240);
+            pnlStockPerVegetable.Size = new Size(389, 320);
             pnlStockPerVegetable.StateCommon.Back.Color1 = Color.White;
             pnlStockPerVegetable.StateCommon.Border.Rounding = 10F;
             pnlStockPerVegetable.TabIndex = 3;
@@ -312,9 +322,9 @@ namespace UMA
             lblInventory.BackColor = Color.Transparent;
             lblInventory.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblInventory.ForeColor = Color.Black;
-            lblInventory.Location = new Point(269, 207);
+            lblInventory.Location = new Point(309, 276);
             lblInventory.Name = "lblInventory";
-            lblInventory.Size = new Size(57, 13);
+            lblInventory.Size = new Size(74, 19);
             lblInventory.TabIndex = 15;
             lblInventory.Text = "Inventory";
             lblInventory.TextAlign = ContentAlignment.MiddleCenter;
@@ -325,17 +335,18 @@ namespace UMA
             lblVegetableInBay.BackColor = Color.Transparent;
             lblVegetableInBay.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblVegetableInBay.ForeColor = Color.Black;
-            lblVegetableInBay.Location = new Point(10, 207);
+            lblVegetableInBay.Location = new Point(11, 276);
             lblVegetableInBay.Name = "lblVegetableInBay";
-            lblVegetableInBay.Size = new Size(101, 13);
+            lblVegetableInBay.Size = new Size(122, 19);
             lblVegetableInBay.TabIndex = 14;
             lblVegetableInBay.Text = "4 Vegetable in bay";
             // 
             // pbar4
             // 
-            pbar4.Location = new Point(15, 183);
+            pbar4.Location = new Point(17, 244);
+            pbar4.Margin = new Padding(3, 4, 3, 4);
             pbar4.Name = "pbar4";
-            pbar4.Size = new Size(300, 10);
+            pbar4.Size = new Size(343, 13);
             pbar4.Style = ProgressBarStyle.Continuous;
             pbar4.TabIndex = 13;
             // 
@@ -345,17 +356,18 @@ namespace UMA
             lblVegetable4.BackColor = Color.Transparent;
             lblVegetable4.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             lblVegetable4.ForeColor = Color.Black;
-            lblVegetable4.Location = new Point(15, 163);
+            lblVegetable4.Location = new Point(17, 217);
             lblVegetable4.Name = "lblVegetable4";
-            lblVegetable4.Size = new Size(69, 17);
+            lblVegetable4.Size = new Size(90, 23);
             lblVegetable4.TabIndex = 12;
             lblVegetable4.Text = "Vegetable";
             // 
             // pbar3
             // 
-            pbar3.Location = new Point(15, 143);
+            pbar3.Location = new Point(17, 191);
+            pbar3.Margin = new Padding(3, 4, 3, 4);
             pbar3.Name = "pbar3";
-            pbar3.Size = new Size(300, 10);
+            pbar3.Size = new Size(343, 13);
             pbar3.Style = ProgressBarStyle.Continuous;
             pbar3.TabIndex = 11;
             // 
@@ -365,17 +377,18 @@ namespace UMA
             lblVegetable3.BackColor = Color.Transparent;
             lblVegetable3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             lblVegetable3.ForeColor = Color.Black;
-            lblVegetable3.Location = new Point(15, 123);
+            lblVegetable3.Location = new Point(17, 164);
             lblVegetable3.Name = "lblVegetable3";
-            lblVegetable3.Size = new Size(69, 17);
+            lblVegetable3.Size = new Size(90, 23);
             lblVegetable3.TabIndex = 10;
             lblVegetable3.Text = "Vegetable";
             // 
             // pbar2
             // 
-            pbar2.Location = new Point(15, 103);
+            pbar2.Location = new Point(17, 137);
+            pbar2.Margin = new Padding(3, 4, 3, 4);
             pbar2.Name = "pbar2";
-            pbar2.Size = new Size(300, 10);
+            pbar2.Size = new Size(343, 13);
             pbar2.Style = ProgressBarStyle.Continuous;
             pbar2.TabIndex = 9;
             // 
@@ -385,17 +398,18 @@ namespace UMA
             lblVegetable2.BackColor = Color.Transparent;
             lblVegetable2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             lblVegetable2.ForeColor = Color.Black;
-            lblVegetable2.Location = new Point(15, 83);
+            lblVegetable2.Location = new Point(17, 111);
             lblVegetable2.Name = "lblVegetable2";
-            lblVegetable2.Size = new Size(69, 17);
+            lblVegetable2.Size = new Size(90, 23);
             lblVegetable2.TabIndex = 8;
             lblVegetable2.Text = "Vegetable";
             // 
             // pbar1
             // 
-            pbar1.Location = new Point(15, 63);
+            pbar1.Location = new Point(17, 84);
+            pbar1.Margin = new Padding(3, 4, 3, 4);
             pbar1.Name = "pbar1";
-            pbar1.Size = new Size(300, 10);
+            pbar1.Size = new Size(343, 13);
             pbar1.Style = ProgressBarStyle.Continuous;
             pbar1.TabIndex = 7;
             // 
@@ -405,9 +419,9 @@ namespace UMA
             lblVegetable1.BackColor = Color.Transparent;
             lblVegetable1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             lblVegetable1.ForeColor = Color.Black;
-            lblVegetable1.Location = new Point(15, 43);
+            lblVegetable1.Location = new Point(17, 57);
             lblVegetable1.Name = "lblVegetable1";
-            lblVegetable1.Size = new Size(69, 17);
+            lblVegetable1.Size = new Size(90, 23);
             lblVegetable1.TabIndex = 6;
             lblVegetable1.Text = "Vegetable";
             // 
@@ -419,9 +433,9 @@ namespace UMA
             lblKgActive.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblKgActive.ForeColor = Color.Black;
             lblKgActive.ImageAlign = ContentAlignment.MiddleRight;
-            lblKgActive.Location = new Point(255, 17);
+            lblKgActive.Location = new Point(293, 23);
             lblKgActive.Name = "lblKgActive";
-            lblKgActive.Size = new Size(69, 13);
+            lblKgActive.Size = new Size(87, 19);
             lblKgActive.TabIndex = 5;
             lblKgActive.Text = "0 KG ACTIVE";
             // 
@@ -431,16 +445,17 @@ namespace UMA
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(8, 5);
+            label3.Location = new Point(9, 7);
             label3.Name = "label3";
-            label3.Size = new Size(209, 28);
+            label3.Size = new Size(261, 35);
             label3.TabIndex = 3;
             label3.Text = "Stock Per Vegetable";
             // 
             // pnlTopFarmers
             // 
             pnlTopFarmers.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlTopFarmers.Location = new Point(772, 80);
+            pnlTopFarmers.Location = new Point(882, 107);
+            pnlTopFarmers.Margin = new Padding(3, 4, 3, 4);
             // 
             // pnlTopFarmers.Panel
             // 
@@ -450,8 +465,8 @@ namespace UMA
             pnlTopFarmers.Panel.Controls.Add(kryptonGroup2);
             pnlTopFarmers.Panel.Controls.Add(kryptonGroup1);
             pnlTopFarmers.Panel.Controls.Add(label14);
-            pnlTopFarmers.Panel.Padding = new Padding(5);
-            pnlTopFarmers.Size = new Size(295, 240);
+            pnlTopFarmers.Panel.Padding = new Padding(6, 7, 6, 7);
+            pnlTopFarmers.Size = new Size(337, 320);
             pnlTopFarmers.StateCommon.Back.Color1 = Color.FromArgb(246, 243, 235);
             pnlTopFarmers.StateCommon.Border.Rounding = 10F;
             pnlTopFarmers.TabIndex = 4;
@@ -463,9 +478,9 @@ namespace UMA
             lblAllActive.BackColor = Color.Transparent;
             lblAllActive.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAllActive.ForeColor = Color.Black;
-            lblAllActive.Location = new Point(213, 207);
+            lblAllActive.Location = new Point(244, 276);
             lblAllActive.Name = "lblAllActive";
-            lblAllActive.Size = new Size(56, 13);
+            lblAllActive.Size = new Size(73, 19);
             lblAllActive.TabIndex = 16;
             lblAllActive.Text = "All Active";
             lblAllActive.TextAlign = ContentAlignment.MiddleRight;
@@ -476,16 +491,17 @@ namespace UMA
             lblTotalDeliveries.BackColor = Color.Transparent;
             lblTotalDeliveries.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTotalDeliveries.ForeColor = Color.Black;
-            lblTotalDeliveries.Location = new Point(13, 207);
+            lblTotalDeliveries.Location = new Point(15, 276);
             lblTotalDeliveries.Name = "lblTotalDeliveries";
-            lblTotalDeliveries.Size = new Size(87, 13);
+            lblTotalDeliveries.Size = new Size(103, 19);
             lblTotalDeliveries.TabIndex = 15;
             lblTotalDeliveries.Text = "Total Deliveries:";
             // 
             // kryptonGroup3
             // 
             kryptonGroup3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            kryptonGroup3.Location = new Point(8, 150);
+            kryptonGroup3.Location = new Point(9, 200);
+            kryptonGroup3.Margin = new Padding(3, 4, 3, 4);
             // 
             // kryptonGroup3.Panel
             // 
@@ -493,8 +509,8 @@ namespace UMA
             kryptonGroup3.Panel.Controls.Add(lblTop3FarmerAddress);
             kryptonGroup3.Panel.Controls.Add(lblTop3Farmer);
             kryptonGroup3.Panel.Controls.Add(label19);
-            kryptonGroup3.Panel.Padding = new Padding(2);
-            kryptonGroup3.Size = new Size(271, 46);
+            kryptonGroup3.Panel.Padding = new Padding(2, 3, 2, 3);
+            kryptonGroup3.Size = new Size(311, 61);
             kryptonGroup3.StateCommon.Back.Color1 = Color.White;
             kryptonGroup3.StateCommon.Border.Rounding = 10F;
             kryptonGroup3.TabIndex = 7;
@@ -506,9 +522,9 @@ namespace UMA
             lblTop3FarmerKG.BackColor = Color.Transparent;
             lblTop3FarmerKG.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTop3FarmerKG.ForeColor = Color.Black;
-            lblTop3FarmerKG.Location = new Point(208, 10);
+            lblTop3FarmerKG.Location = new Point(240, 13);
             lblTop3FarmerKG.Name = "lblTop3FarmerKG";
-            lblTop3FarmerKG.Size = new Size(50, 17);
+            lblTop3FarmerKG.Size = new Size(68, 23);
             lblTop3FarmerKG.TabIndex = 11;
             lblTop3FarmerKG.Text = "800 KG";
             lblTop3FarmerKG.TextAlign = ContentAlignment.MiddleRight;
@@ -519,9 +535,9 @@ namespace UMA
             lblTop3FarmerAddress.BackColor = Color.Transparent;
             lblTop3FarmerAddress.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTop3FarmerAddress.ForeColor = Color.Black;
-            lblTop3FarmerAddress.Location = new Point(20, 18);
+            lblTop3FarmerAddress.Location = new Point(23, 24);
             lblTop3FarmerAddress.Name = "lblTop3FarmerAddress";
-            lblTop3FarmerAddress.Size = new Size(125, 17);
+            lblTop3FarmerAddress.Size = new Size(165, 23);
             lblTop3FarmerAddress.TabIndex = 10;
             lblTop3FarmerAddress.Text = "Benguet Valley Farm";
             // 
@@ -531,9 +547,9 @@ namespace UMA
             lblTop3Farmer.BackColor = Color.Transparent;
             lblTop3Farmer.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTop3Farmer.ForeColor = Color.Black;
-            lblTop3Farmer.Location = new Point(20, 2);
+            lblTop3Farmer.Location = new Point(23, 3);
             lblTop3Farmer.Name = "lblTop3Farmer";
-            lblTop3Farmer.Size = new Size(83, 17);
+            lblTop3Farmer.Size = new Size(108, 23);
             lblTop3Farmer.TabIndex = 9;
             lblTop3Farmer.Text = "Mang Kanor";
             // 
@@ -543,16 +559,17 @@ namespace UMA
             label19.BackColor = Color.Transparent;
             label19.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label19.ForeColor = Color.Black;
-            label19.Location = new Point(3, 8);
+            label19.Location = new Point(3, 11);
             label19.Name = "label19";
-            label19.Size = new Size(20, 21);
+            label19.Size = new Size(24, 28);
             label19.TabIndex = 8;
             label19.Text = "3";
             // 
             // kryptonGroup2
             // 
             kryptonGroup2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            kryptonGroup2.Location = new Point(8, 97);
+            kryptonGroup2.Location = new Point(9, 129);
+            kryptonGroup2.Margin = new Padding(3, 4, 3, 4);
             // 
             // kryptonGroup2.Panel
             // 
@@ -560,8 +577,8 @@ namespace UMA
             kryptonGroup2.Panel.Controls.Add(lblTop2FarmerAddress);
             kryptonGroup2.Panel.Controls.Add(lblTop2Farmer);
             kryptonGroup2.Panel.Controls.Add(label18);
-            kryptonGroup2.Panel.Padding = new Padding(2);
-            kryptonGroup2.Size = new Size(271, 46);
+            kryptonGroup2.Panel.Padding = new Padding(2, 3, 2, 3);
+            kryptonGroup2.Size = new Size(311, 61);
             kryptonGroup2.StateCommon.Back.Color1 = Color.White;
             kryptonGroup2.StateCommon.Border.Rounding = 10F;
             kryptonGroup2.TabIndex = 6;
@@ -573,9 +590,9 @@ namespace UMA
             lblTop2FarmerKG.BackColor = Color.Transparent;
             lblTop2FarmerKG.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTop2FarmerKG.ForeColor = Color.Black;
-            lblTop2FarmerKG.Location = new Point(208, 10);
+            lblTop2FarmerKG.Location = new Point(240, 13);
             lblTop2FarmerKG.Name = "lblTop2FarmerKG";
-            lblTop2FarmerKG.Size = new Size(50, 17);
+            lblTop2FarmerKG.Size = new Size(68, 23);
             lblTop2FarmerKG.TabIndex = 11;
             lblTop2FarmerKG.Text = "800 KG";
             lblTop2FarmerKG.TextAlign = ContentAlignment.MiddleRight;
@@ -586,9 +603,9 @@ namespace UMA
             lblTop2FarmerAddress.BackColor = Color.Transparent;
             lblTop2FarmerAddress.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTop2FarmerAddress.ForeColor = Color.Black;
-            lblTop2FarmerAddress.Location = new Point(20, 18);
+            lblTop2FarmerAddress.Location = new Point(23, 24);
             lblTop2FarmerAddress.Name = "lblTop2FarmerAddress";
-            lblTop2FarmerAddress.Size = new Size(125, 17);
+            lblTop2FarmerAddress.Size = new Size(165, 23);
             lblTop2FarmerAddress.TabIndex = 10;
             lblTop2FarmerAddress.Text = "Benguet Valley Farm";
             // 
@@ -598,9 +615,9 @@ namespace UMA
             lblTop2Farmer.BackColor = Color.Transparent;
             lblTop2Farmer.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTop2Farmer.ForeColor = Color.Black;
-            lblTop2Farmer.Location = new Point(20, 2);
+            lblTop2Farmer.Location = new Point(23, 3);
             lblTop2Farmer.Name = "lblTop2Farmer";
-            lblTop2Farmer.Size = new Size(83, 17);
+            lblTop2Farmer.Size = new Size(108, 23);
             lblTop2Farmer.TabIndex = 9;
             lblTop2Farmer.Text = "Mang Kanor";
             // 
@@ -610,16 +627,17 @@ namespace UMA
             label18.BackColor = Color.Transparent;
             label18.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label18.ForeColor = Color.Black;
-            label18.Location = new Point(3, 8);
+            label18.Location = new Point(3, 11);
             label18.Name = "label18";
-            label18.Size = new Size(20, 21);
+            label18.Size = new Size(24, 28);
             label18.TabIndex = 8;
             label18.Text = "2";
             // 
             // kryptonGroup1
             // 
             kryptonGroup1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            kryptonGroup1.Location = new Point(8, 44);
+            kryptonGroup1.Location = new Point(9, 59);
+            kryptonGroup1.Margin = new Padding(3, 4, 3, 4);
             // 
             // kryptonGroup1.Panel
             // 
@@ -627,8 +645,8 @@ namespace UMA
             kryptonGroup1.Panel.Controls.Add(label17);
             kryptonGroup1.Panel.Controls.Add(lblTop1FarmerAddress);
             kryptonGroup1.Panel.Controls.Add(lblTop1Farmer);
-            kryptonGroup1.Panel.Padding = new Padding(2);
-            kryptonGroup1.Size = new Size(271, 46);
+            kryptonGroup1.Panel.Padding = new Padding(2, 3, 2, 3);
+            kryptonGroup1.Size = new Size(311, 61);
             kryptonGroup1.StateCommon.Back.Color1 = Color.White;
             kryptonGroup1.StateCommon.Border.Rounding = 10F;
             kryptonGroup1.TabIndex = 5;
@@ -640,9 +658,9 @@ namespace UMA
             lblTop1FarmerKG.BackColor = Color.Transparent;
             lblTop1FarmerKG.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTop1FarmerKG.ForeColor = Color.Lime;
-            lblTop1FarmerKG.Location = new Point(208, 10);
+            lblTop1FarmerKG.Location = new Point(240, 13);
             lblTop1FarmerKG.Name = "lblTop1FarmerKG";
-            lblTop1FarmerKG.Size = new Size(50, 17);
+            lblTop1FarmerKG.Size = new Size(68, 23);
             lblTop1FarmerKG.TabIndex = 8;
             lblTop1FarmerKG.Text = "800 KG";
             lblTop1FarmerKG.TextAlign = ContentAlignment.MiddleRight;
@@ -653,9 +671,9 @@ namespace UMA
             label17.BackColor = Color.Transparent;
             label17.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label17.ForeColor = Color.Lime;
-            label17.Location = new Point(3, 8);
+            label17.Location = new Point(3, 11);
             label17.Name = "label17";
-            label17.Size = new Size(18, 21);
+            label17.Size = new Size(22, 28);
             label17.TabIndex = 7;
             label17.Text = "1";
             // 
@@ -665,9 +683,9 @@ namespace UMA
             lblTop1FarmerAddress.BackColor = Color.Transparent;
             lblTop1FarmerAddress.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTop1FarmerAddress.ForeColor = Color.Black;
-            lblTop1FarmerAddress.Location = new Point(20, 18);
+            lblTop1FarmerAddress.Location = new Point(23, 24);
             lblTop1FarmerAddress.Name = "lblTop1FarmerAddress";
-            lblTop1FarmerAddress.Size = new Size(125, 17);
+            lblTop1FarmerAddress.Size = new Size(165, 23);
             lblTop1FarmerAddress.TabIndex = 6;
             lblTop1FarmerAddress.Text = "Benguet Valley Farm";
             // 
@@ -677,9 +695,9 @@ namespace UMA
             lblTop1Farmer.BackColor = Color.Transparent;
             lblTop1Farmer.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTop1Farmer.ForeColor = Color.Black;
-            lblTop1Farmer.Location = new Point(20, 2);
+            lblTop1Farmer.Location = new Point(23, 3);
             lblTop1Farmer.Name = "lblTop1Farmer";
-            lblTop1Farmer.Size = new Size(83, 17);
+            lblTop1Farmer.Size = new Size(108, 23);
             lblTop1Farmer.TabIndex = 5;
             lblTop1Farmer.Text = "Mang Kanor";
             // 
@@ -689,9 +707,9 @@ namespace UMA
             label14.BackColor = Color.Transparent;
             label14.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             label14.ForeColor = Color.Black;
-            label14.Location = new Point(5, 6);
+            label14.Location = new Point(6, 8);
             label14.Name = "label14";
-            label14.Size = new Size(245, 28);
+            label14.Size = new Size(304, 35);
             label14.TabIndex = 4;
             label14.Text = "Top Farmers This Week";
             // 
@@ -702,9 +720,10 @@ namespace UMA
             btnNewMovement.FlatStyle = FlatStyle.Flat;
             btnNewMovement.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnNewMovement.ForeColor = Color.White;
-            btnNewMovement.Location = new Point(874, 28);
+            btnNewMovement.Location = new Point(999, 37);
+            btnNewMovement.Margin = new Padding(3, 4, 3, 4);
             btnNewMovement.Name = "btnNewMovement";
-            btnNewMovement.Size = new Size(189, 29);
+            btnNewMovement.Size = new Size(216, 39);
             btnNewMovement.TabIndex = 5;
             btnNewMovement.Text = "New Movement";
             btnNewMovement.UseVisualStyleBackColor = false;
@@ -714,23 +733,25 @@ namespace UMA
             dateTimePickerDashboard.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerDashboard.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerDashboard.Format = DateTimePickerFormat.Short;
-            dateTimePickerDashboard.Location = new Point(738, 28);
+            dateTimePickerDashboard.Location = new Point(843, 37);
+            dateTimePickerDashboard.Margin = new Padding(3, 4, 3, 4);
             dateTimePickerDashboard.Name = "dateTimePickerDashboard";
-            dateTimePickerDashboard.Size = new Size(134, 29);
+            dateTimePickerDashboard.Size = new Size(153, 34);
             dateTimePickerDashboard.TabIndex = 6;
             // 
             // txtSearch
             // 
             txtSearch.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.Location = new Point(548, 28);
+            txtSearch.Location = new Point(626, 37);
+            txtSearch.Margin = new Padding(3, 4, 3, 4);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(184, 29);
+            txtSearch.Size = new Size(210, 34);
             txtSearch.TabIndex = 7;
             txtSearch.Text = "Search..";
             // 
             // ucDashboard
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 238);
             Controls.Add(txtSearch);
@@ -741,9 +762,10 @@ namespace UMA
             Controls.Add(pnlRecentActivity);
             Controls.Add(pnlSpoilage);
             Controls.Add(label1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "ucDashboard";
-            Padding = new Padding(20, 0, 20, 20);
-            Size = new Size(1090, 749);
+            Padding = new Padding(23, 0, 23, 27);
+            Size = new Size(1246, 999);
             ((System.ComponentModel.ISupportInitialize)pnlSpoilage.Panel).EndInit();
             pnlSpoilage.Panel.ResumeLayout(false);
             pnlSpoilage.Panel.PerformLayout();

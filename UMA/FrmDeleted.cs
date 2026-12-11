@@ -11,30 +11,52 @@ namespace UMA
         public FrmDeleted(string kind)
         {
             _kind = kind;
-            Text = kind == "farmer" ? "Recently deleted farmers" : "Recently deleted users";
-            Size = new Size(640, 420);
-            StartPosition = FormStartPosition.CenterParent;
-            MinimizeBox = false;
+            var title = kind == "farmer" ? "Recently deleted farmers" : "Recently deleted users";
+            Text = title;
+            Ui.StylePopup(this);
+            ClientSize = new Size(700, 500);
+            Ui.StyleGrid(_grid);
 
             var info = new Label
             {
                 Text = "You can restore these for 30 days. After that they are removed.",
                 Dock = DockStyle.Top,
                 Height = 34,
-                Padding = new Padding(8, 8, 0, 0),
+                Padding = new Padding(27, 4, 0, 0),
+                ForeColor = Color.DimGray,
             };
 
-            var restore = Ui.Btn("Restore", Ui.Green);
-            var purge = Ui.Btn("Delete permanently", Ui.Red, 170);
-            var close = Ui.Btn("Close");
+            var restore = Ui.DialogButton("Restore", true);
+            var close = Ui.DialogButton("Close", false);
+            var purge = Ui.DangerButton("Delete permanently", 170);
             close.DialogResult = DialogResult.Cancel;
-            var bar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 50, Padding = new Padding(8, 8, 0, 0) };
-            bar.Controls.AddRange(new Control[] { restore, purge, close });
+            // Delete permanently lines up with the table's left edge, Close and Restore with its right edge
+            restore.Margin = Padding.Empty;
+            close.Margin = new Padding(0, 0, 7, 0);
 
-            // The table is added first so the label and button bar take their edges before it fills the rest
-            Controls.Add(_grid);
+            var right = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Right,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = false,
+            };
+            right.Controls.Add(close);
+            right.Controls.Add(restore);
+            purge.Dock = DockStyle.Left;
+
+            var bar = new Panel { Dock = DockStyle.Bottom, Height = 77, Padding = new Padding(31, 14, 31, 16) };
+            bar.Controls.Add(right);
+            bar.Controls.Add(purge);
+
+            var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(31, 4, 31, 8) };
+            body.Controls.Add(_grid);
+
+            // The table area is added first so the title, text and button bar take their edges before it fills the rest
+            Controls.Add(body);
             Controls.Add(bar);
             Controls.Add(info);
+            Controls.Add(Ui.TitlePanel(title));
             CancelButton = close;
 
             restore.Click += async (_, _) => await Act(false);
